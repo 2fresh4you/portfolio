@@ -6,7 +6,7 @@ import figmaWeb1 from "../../assets/figma_webdesign_mdg2.png";
 import figmaWeb2 from "../../assets/figma_webdesign_mdg2_2.png";
 import fishAquarium from "../../assets/fish_aquarium_rendering.png";
 import gameboyHero from "../../assets/gamboy_hero_still.png";
-import gameboyCommercial from "../../assets/gameboy_commercial.mp4";
+import gameboyCommercial from "https://youtu.be/fFbXnaEMCks";
 import gameboyStill2 from "../../assets/gameboy2_still.png";
 import java2048 from "../../assets/java_game_2048.gif";
 import meryMovie from "../../assets/mery_movie.mp4";
