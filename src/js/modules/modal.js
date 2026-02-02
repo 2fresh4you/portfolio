@@ -2,7 +2,36 @@ function isVideo(src) {
     return /\.(mp4|mov|webm)$/i.test(src);
 }
 
+function getYouTubeId(src) {
+    if (!src) return "";
+    const shortMatch = src.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
+    if (shortMatch) return shortMatch[1];
+    const watchMatch = src.match(/[?&]v=([a-zA-Z0-9_-]+)/);
+    if (watchMatch) return watchMatch[1];
+    const embedMatch = src.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]+)/);
+    if (embedMatch) return embedMatch[1];
+    return "";
+}
+
+function isYouTube(src) {
+    return Boolean(getYouTubeId(src));
+}
+
 function mainMediaMarkup(src) {
+    if (isYouTube(src)) {
+        const id = getYouTubeId(src);
+        const embedSrc = `https://www.youtube.com/embed/${id}`;
+        return `
+      <iframe
+        src="${embedSrc}"
+        class="h-full w-full object-cover opacity-95"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+    `;
+    }
     if (isVideo(src)) {
         return `
       <video
@@ -18,6 +47,11 @@ function mainMediaMarkup(src) {
 }
 
 function thumbMarkup(src) {
+    if (isYouTube(src)) {
+        const id = getYouTubeId(src);
+        const thumbSrc = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+        return `<img src="${thumbSrc}" alt="" class="h-20 w-32 object-cover opacity-90" loading="lazy" />`;
+    }
     if (isVideo(src)) {
         return `
       <video
