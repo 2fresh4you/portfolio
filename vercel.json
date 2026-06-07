@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/demo1",
+      "destination": "https://demo-websites-delta.vercel.app/demo1"
+    },
+    {
+      "source": "/demo1/:path*",
+      "destination": "https://demo-websites-delta.vercel.app/demo1/:path*"
+    },
+    {
+      "source": "/demo2",
+      "destination": "https://demo-websites-delta.vercel.app/demo2"
+    },
+    {
+      "source": "/demo2/:path*",
+      "destination": "https://demo-websites-delta.vercel.app/demo2/:path*"
+    }
+  ]
+}
